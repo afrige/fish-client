@@ -104,7 +104,7 @@ Available presets:
 Clone the repository:
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/FishClient.git
+git clone https://github.com/afrige/FishClient.git
 ```
 
 Enter the project directory:
