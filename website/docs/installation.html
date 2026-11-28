@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Installation | Fish Client Docs</title>
+  <meta name="description" content="Install Fish Client 2.0.0 for Minecraft Java 1.21.11 with Fabric Loader and Fabric API." />
+  <link rel="icon" href="assets/fish-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/docs.css" />
+</head>
+<body data-page="installation">
+  <div class="progress" id="progress"></div>
+
+  <header class="topbar">
+    <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <a class="brand" href="index.html">
+      <img src="assets/fish-icon.png" alt="" />
+      <span>Fish Client</span><em>docs</em>
+    </a>
+    <span class="version-chip">v2.0.0</span>
+    <button class="search-trigger" id="searchTrigger"><span>Search docs…</span><kbd>/</kbd></button>
+    <nav class="top-links">
+      <a href="../index.html">Website</a>
+      <a href="../../build/libs/fish-client-2.0.0.jar">Download</a>
+    </nav>
+  </header>
+
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+  <aside class="sidebar" id="sidebar">
+    <div class="side-group">
+      <p class="side-label">Getting started</p>
+      <a href="index.html" data-nav="index">Overview</a>
+      <a href="installation.html" data-nav="installation">Installation</a>
+      <a href="clickgui.html" data-nav="clickgui">Using the ClickGUI</a>
+    </div>
+    <div class="side-group">
+      <p class="side-label">Features</p>
+      <a href="modules.html" data-nav="modules">Modules</a>
+      <a href="hud-editor.html" data-nav="hud-editor">HUD editor</a>
+      <a href="fish-boost.html" data-nav="fish-boost">Fish Boost</a>
+      <a href="discord-rpc.html" data-nav="discord-rpc">Discord RPC</a>
+    </div>
+    <div class="side-group">
+      <p class="side-label">Advanced</p>
+      <a href="configuration.html" data-nav="configuration">Configuration</a>
+      <a href="build-from-source.html" data-nav="build-from-source">Build from source</a>
+    </div>
+    <div class="side-group">
+      <p class="side-label">Reference</p>
+      <a href="changelog.html" data-nav="changelog">Changelog</a>
+      <a href="faq.html" data-nav="faq">FAQ</a>
+    </div>
+    <div class="side-foot">
+      <strong>Fish Client 2.0.0</strong>
+      Built for Minecraft Java 1.21.11 with Fabric. Visual and informational only.
+    </div>
+  </aside>
+
+  <div class="page">
+    <div class="content-grid">
+      <main class="article" id="article">
+        <div class="breadcrumb"><a href="index.html">Docs</a><span>/</span><span>Installation</span></div>
+        <h1>Install Fish Client 2.0.0</h1>
+        <p class="lead">Fish Client is a Fabric mod, not a standalone launcher. Install Fabric for Minecraft 1.21.11, add two JAR files to your mods folder, and launch the Fabric profile.</p>
+
+        <h2 id="requirements">Requirements</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Component</th><th>Version</th></tr></thead>
+            <tbody>
+              <tr><td>Minecraft</td><td>Java Edition 1.21.11</td></tr>
+              <tr><td>Fabric Loader</td><td>0.20.1 or newer</td></tr>
+              <tr><td>Fabric API</td><td>0.141.6+1.21.11 or newer</td></tr>
+              <tr><td>Java runtime</td><td>21 or newer</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout warn">
+          <div class="callout-icon">!</div>
+          <div><div class="callout-title">Java version matters</div><p>The mod targets Java 21. If the game crashes before the title screen, check that your launcher is using Java 21 or newer.</p></div>
+        </div>
+
+        <h2 id="steps">Install steps</h2>
+        <ol class="steps">
+          <li><b>Install Fabric Loader</b>Use the <a href="https://fabricmc.net/use/installer/" target="_blank" rel="noopener">official Fabric installer</a>. Select Minecraft 1.21.11 and create a new profile.</li>
+          <li><b>Download Fabric API</b>Get the 1.21.11 build of <a href="https://modrinth.com/mod/fabric-api" target="_blank" rel="noopener">Fabric API</a>. Fish Client needs it to load.</li>
+          <li><b>Add both JARs to your mods folder</b>Copy <code>fish-client-2.0.0.jar</code> and the Fabric API JAR into <code>.minecraft/mods/</code>. On Windows that is usually <code>%APPDATA%\.minecraft\mods</code>.</li>
+          <li><b>Launch the Fabric profile</b>In the Minecraft Launcher, select the <strong>Fabric Loader 1.21.11</strong> profile and start the game.</li>
+        </ol>
+
+        <div class="code-block">
+<pre>%APPDATA%\.minecraft\mods\
+├── fabric-api-0.141.6+1.21.11.jar
+└── fish-client-2.0.0.jar</pre>
+        </div>
+
+        <h2 id="verify">Verify the installation</h2>
+        <ul>
+          <li>The title screen shows a <strong>Fish Client</strong> button near the bottom-left.</li>
+          <li>Press <kbd>Right Shift</kbd> in game to open the ClickGUI.</li>
+          <li>Open <strong>Fish Boost</strong> from the ClickGUI footer to confirm the dashboard loads.</li>
+        </ul>
+        <p>If the button or key does not appear, see <a href="#troubleshooting">troubleshooting</a> below.</p>
+
+        <h2 id="updating">Updating from an older version</h2>
+        <p>Replace the old Fish Client JAR with <code>fish-client-2.0.0.jar</code>. Keep your <code>.minecraft/config/fishclient/</code> folder — settings, profiles, and HUD layouts are stored there and are carried forward automatically.</p>
+        <p>Before a big settings change, you can copy the whole <code>fishclient</code> config folder as a backup. Fish Client also writes <code>.bak</code> files before each atomic config save.</p>
+
+        <h2 id="troubleshooting">Troubleshooting</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Symptom</th><th>What to check</th></tr></thead>
+            <tbody>
+              <tr><td>Crash on launch</td><td>Java 21+, Fabric Loader 0.20.1+, and Fabric API for 1.21.11.</td></tr>
+              <tr><td>Mod not listed</td><td>Both JARs must be directly in the mods folder, not in a nested folder. Show file extensions if Windows hid <code>.jar</code>.</td></tr>
+              <tr><td>ClickGUI will not open</td><td><kbd>Right Shift</kbd> is rebindable under Controls → Fish Client. Check the current binding there.</td></tr>
+              <tr><td>Discord presence missing</td><td>Discord RPC starts enabled automatically. Make sure Discord desktop is running, then check Misc → Discord RPC for connection status. You can also change the Application ID there.</td></tr>
+              <tr><td>Settings reset</td><td>Look in <code>.minecraft/config/fishclient/</code> for <code>*.corrupt-*</code> files; Fish Client renames invalid files and writes safe defaults.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <nav class="pager" aria-label="Page navigation">
+          <a class="pager-link prev" href="index.html"><small>Previous</small><strong>Overview</strong></a>
+          <a class="pager-link next" href="clickgui.html"><small>Next</small><strong>Using the ClickGUI</strong></a>
+        </nav>
+      </main>
+
+      <aside class="toc"><p class="toc-title">On this page</p><nav id="tocNav"></nav></aside>
+    </div>
+    <footer class="site-footer"><span>Fish Client 2.0.0 · Swim faster. Play better.</span><span><a href="../index.html">Back to website</a></span></footer>
+  </div>
+
+  <div class="search-modal" id="searchModal" hidden>
+    <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search documentation">
+      <div class="search-input-wrap"><span class="lens">⌕</span><input id="searchInput" type="search" placeholder="Search guides, modules, settings…" autocomplete="off" /><kbd>esc</kbd></div>
+      <div class="search-results" id="searchResults"></div>
+      <div class="search-hint"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>enter</kbd> open</span></div>
+    </div>
+  </div>
+  <script src="assets/docs.js"></script>
+</body>
+</html>

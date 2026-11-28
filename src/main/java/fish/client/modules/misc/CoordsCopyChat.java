@@ -1,0 +1,3 @@
+package fish.client.modules.misc;
+import fish.client.core.Category; import fish.client.core.Module;
+public final class CoordsCopyChat extends Module { public CoordsCopyChat(){super("Send Coords","Sends your coords in chat when enabled",Category.MISC);} @Override protected void onEnable(){ if(mc.player!=null && mc.getConnection()!=null){ String s="XYZ: "+Math.round(mc.player.getX())+" "+Math.round(mc.player.getY())+" "+Math.round(mc.player.getZ()); mc.getConnection().sendChat(s); } setEnabled(false,false);} }

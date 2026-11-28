@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Configuration | Fish Client Docs</title>
+  <meta name="description" content="Fish Client config files, autosave behavior, backups, corrupt-file recovery, profiles, and exports." />
+  <link rel="icon" href="assets/fish-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/docs.css" />
+</head>
+<body data-page="configuration">
+  <div class="progress" id="progress"></div>
+
+  <header class="topbar">
+    <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <a class="brand" href="index.html">
+      <img src="assets/fish-icon.png" alt="" />
+      <span>Fish Client</span><em>docs</em>
+    </a>
+    <span class="version-chip">v2.0.0</span>
+    <button class="search-trigger" id="searchTrigger"><span>Search docs…</span><kbd>/</kbd></button>
+    <nav class="top-links">
+      <a href="../index.html">Website</a>
+      <a href="../../build/libs/fish-client-2.0.0.jar">Download</a>
+    </nav>
+  </header>
+
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+  <aside class="sidebar" id="sidebar">
+    <div class="side-group">
+      <p class="side-label">Getting started</p>
+      <a href="index.html" data-nav="index">Overview</a>
+      <a href="installation.html" data-nav="installation">Installation</a>
+      <a href="clickgui.html" data-nav="clickgui">Using the ClickGUI</a>
+    </div>
+    <div class="side-group">
+      <p class="side-label">Features</p>
+      <a href="modules.html" data-nav="modules">Modules</a>
+      <a href="hud-editor.html" data-nav="hud-editor">HUD editor</a>
+      <a href="fish-boost.html" data-nav="fish-boost">Fish Boost</a>
+      <a href="discord-rpc.html" data-nav="discord-rpc">Discord RPC</a>
+    </div>
+    <div class="side-group">
+      <p class="side-label">Advanced</p>
+      <a href="configuration.html" data-nav="configuration">Configuration</a>
+      <a href="build-from-source.html" data-nav="build-from-source">Build from source</a>
+    </div>
+    <div class="side-group">
+      <p class="side-label">Reference</p>
+      <a href="changelog.html" data-nav="changelog">Changelog</a>
+      <a href="faq.html" data-nav="faq">FAQ</a>
+    </div>
+    <div class="side-foot">
+      <strong>Fish Client 2.0.0</strong>
+      Built for Minecraft Java 1.21.11 with Fabric. Visual and informational only.
+    </div>
+  </aside>
+
+  <div class="page">
+    <div class="content-grid">
+      <main class="article" id="article">
+        <div class="breadcrumb"><a href="index.html">Docs</a><span>/</span><span>Configuration</span></div>
+        <h1>Configuration</h1>
+        <p class="lead">Fish Client keeps settings in <code>.minecraft/config/fishclient/</code>. Files are written automatically, with backups and recovery built in.</p>
+
+        <h2 id="config-files">Config files</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>File / folder</th><th>Contents</th></tr></thead>
+            <tbody>
+              <tr><td><code>config.json</code></td><td>General and miscellaneous module settings.</td></tr>
+              <tr><td><code>discord.json</code></td><td>Discord RPC settings, when used.</td></tr>
+              <tr><td><code>modules.json</code></td><td>Module enable states and settings.</td></tr>
+              <tr><td><code>hud.json</code></td><td>HUD elements, positions, and styles.</td></tr>
+              <tr><td><code>keybinds.json</code></td><td>Module keybindings.</td></tr>
+              <tr><td><code>themes.json</code></td><td>Theme and interface settings.</td></tr>
+              <tr><td><code>performance.json</code></td><td>Fish Boost settings and undo history.</td></tr>
+              <tr><td><code>profiles/</code></td><td>Saved profiles.</td></tr>
+              <tr><td><code>exports/</code></td><td>Exported bundles. Put a bundle here to import it.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="code-block">
+<pre>.minecraft/config/fishclient/
+├── config.json
+├── discord.json
+├── modules.json
+├── hud.json
+├── keybinds.json
+├── themes.json
+├── performance.json
+├── profiles/
+└── exports/</pre>
+        </div>
+
+        <h2 id="autosave">Autosave and safety</h2>
+        <p>Settings save automatically:</p>
+        <ul>
+          <li>About 5 seconds after a change.</li>
+          <li>When a menu closes.</li>
+          <li>When the game exits.</li>
+        </ul>
+        <p>Writes are atomic and create <code>.bak</code> backups first. If a file is corrupt or invalid, Fish Client renames it to <code>*.corrupt-&lt;timestamp&gt;</code> and replaces it with safe defaults instead of failing to start.</p>
+
+        <div class="callout warn">
+          <div class="callout-icon">!</div>
+          <div><div class="callout-title">Editing files manually</div><p>Close Minecraft before editing config JSON by hand. Keep a copy of the folder, and only change values you understand. The ClickGUI is always the safest way to change settings.</p></div>
+        </div>
+
+        <h2 id="profiles-and-exports">Profiles and exports</h2>
+        <p>Open <strong>ClickGUI → Profiles</strong> to:</p>
+        <ul>
+          <li>Save the current setup as a named profile.</li>
+          <li>Load a saved profile, including HUD layout and keybinds.</li>
+          <li>Export a bundle to <code>exports/</code> for sharing or backup.</li>
+          <li>Import a bundle by placing it in <code>exports/</code> and using the import action.</li>
+          <li>Reset to defaults.</li>
+        </ul>
+        <p>Profile names are sanitized before being written to disk, so unusual characters in a name will not create invalid file paths.</p>
+
+        <h2 id="related">Related guides</h2>
+        <div class="card-grid">
+          <a class="doc-card" href="hud-editor.html"><span class="arrow">→</span><strong>HUD editor</strong><small>Where <code>hud.json</code> is written.</small></a>
+          <a class="doc-card" href="fish-boost.html"><span class="arrow">→</span><strong>Fish Boost</strong><small>Where <code>performance.json</code> is written.</small></a>
+        </div>
+
+        <nav class="pager" aria-label="Page navigation">
+          <a class="pager-link prev" href="discord-rpc.html"><small>Previous</small><strong>Discord RPC</strong></a>
+          <a class="pager-link next" href="build-from-source.html"><small>Next</small><strong>Build from source</strong></a>
+        </nav>
+      </main>
+
+      <aside class="toc"><p class="toc-title">On this page</p><nav id="tocNav"></nav></aside>
+    </div>
+    <footer class="site-footer"><span>Fish Client 2.0.0 · Swim faster. Play better.</span><span><a href="../index.html">Back to website</a></span></footer>
+  </div>
+
+  <div class="search-modal" id="searchModal" hidden>
+    <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search documentation">
+      <div class="search-input-wrap"><span class="lens">⌕</span><input id="searchInput" type="search" placeholder="Search guides, modules, settings…" autocomplete="off" /><kbd>esc</kbd></div>
+      <div class="search-results" id="searchResults"></div>
+      <div class="search-hint"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>enter</kbd> open</span></div>
+    </div>
+  </div>
+  <script src="assets/docs.js"></script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Build from source | Fish Client Docs</title>
+  <meta name="description" content="Build Fish Client 2.0.0 from source with Gradle, run tests, and find the output JAR." />
+  <link rel="icon" href="assets/fish-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/docs.css" />
+</head>
+<body data-page="build-from-source">
+  <div class="progress" id="progress"></div>
+
+  <header class="topbar">
+    <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <a class="brand" href="index.html">
+      <img src="assets/fish-icon.png" alt="" />
+      <span>Fish Client</span><em>docs</em>
+    </a>
+    <span class="version-chip">v2.0.0</span>
+    <button class="search-trigger" id="searchTrigger"><span>Search docs…</span><kbd>/</kbd></button>
+    <nav class="top-links">
+      <a href="../index.html">Website</a>
+      <a href="../../build/libs/fish-client-2.0.0.jar">Download</a>
+    </nav>
+  </header>
+
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+  <aside class="sidebar" id="sidebar">
+    <div class="side-group">
+      <p class="side-label">Getting started</p>
+      <a href="index.html" data-nav="index">Overview</a>
+      <a href="installation.html" data-nav="installation">Installation</a>
+      <a href="clickgui.html" data-nav="clickgui">Using the ClickGUI</a>
+    </div>
+    <div class="side-group">
+      <p class="side-label">Features</p>
+      <a href="modules.html" data-nav="modules">Modules</a>
+      <a href="hud-editor.html" data-nav="hud-editor">HUD editor</a>
+      <a href="fish-boost.html" data-nav="fish-boost">Fish Boost</a>
+      <a href="discord-rpc.html" data-nav="discord-rpc">Discord RPC</a>
+    </div>
+    <div class="side-group">
+      <p class="side-label">Advanced</p>
+      <a href="configuration.html" data-nav="configuration">Configuration</a>
+      <a href="build-from-source.html" data-nav="build-from-source">Build from source</a>
+    </div>
+    <div class="side-group">
+      <p class="side-label">Reference</p>
+      <a href="changelog.html" data-nav="changelog">Changelog</a>
+      <a href="faq.html" data-nav="faq">FAQ</a>
+    </div>
+    <div class="side-foot">
+      <strong>Fish Client 2.0.0</strong>
+      Built for Minecraft Java 1.21.11 with Fabric. Visual and informational only.
+    </div>
+  </aside>
+
+  <div class="page">
+    <div class="content-grid">
+      <main class="article" id="article">
+        <div class="breadcrumb"><a href="index.html">Docs</a><span>/</span><span>Build from source</span></div>
+        <h1>Build from source</h1>
+        <p class="lead">The project uses Fabric Loom 1.19. Gradle needs JDK 25 to run, while the mod itself targets Java 21.</p>
+
+        <h2 id="requirements">Requirements</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Component</th><th>Version</th></tr></thead>
+            <tbody>
+              <tr><td>JDK for Gradle / Loom</td><td>25</td></tr>
+              <tr><td>Java target for the mod</td><td>21</td></tr>
+              <tr><td>Minecraft</td><td>1.21.11</td></tr>
+              <tr><td>Network</td><td>Required on first build for Gradle dependencies</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="build">Build the JAR</h2>
+        <p>On Windows, open PowerShell in the project folder and run:</p>
+        <div class="code-block">
+<pre>cd "C:\Users\Lenovo\Documents\Default Project\fish-client-2.0.0"
+.\gradlew.bat build</pre>
+        </div>
+        <p>On macOS or Linux:</p>
+        <div class="code-block">
+<pre>./gradlew build</pre>
+        </div>
+        <p>This compiles the mod, runs unit tests, and builds the JAR.</p>
+
+        <h2 id="output">Output</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>File</th><th>Description</th></tr></thead>
+            <tbody>
+              <tr><td><code>build/libs/fish-client-2.0.0.jar</code></td><td>The mod JAR to place in your mods folder.</td></tr>
+              <tr><td><code>build/libs/fish-client-2.0.0-sources.jar</code></td><td>Source archive.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="tests">Tests and development client</h2>
+        <div class="code-block">
+<pre>.\gradlew.bat test        # run unit tests
+.\gradlew.bat runClient   # start a development Minecraft client</pre>
+        </div>
+        <p>Tests cover settings validation and serialization, the event bus, frame statistics, config recovery and atomic writes, profile name sanitization, color math, CPS counting, and HUD anchoring.</p>
+
+        <h2 id="notes">Project notes</h2>
+        <ul>
+          <li>The original V1 source is preserved in <code>fish-client-v1/</code> and was not overwritten.</li>
+          <li>Discord RPC connects automatically; change the Application ID or text in <strong>ClickGUI → Misc → Discord RPC</strong>.</li>
+          <li>Fish Boost never edits JVM arguments or third-party mod files.</li>
+        </ul>
+
+        <nav class="pager" aria-label="Page navigation">
+          <a class="pager-link prev" href="configuration.html"><small>Previous</small><strong>Configuration</strong></a>
+          <a class="pager-link next" href="changelog.html"><small>Next</small><strong>Changelog</strong></a>
+        </nav>
+      </main>
+
+      <aside class="toc"><p class="toc-title">On this page</p><nav id="tocNav"></nav></aside>
+    </div>
+    <footer class="site-footer"><span>Fish Client 2.0.0 · Swim faster. Play better.</span><span><a href="../index.html">Back to website</a></span></footer>
+  </div>
+
+  <div class="search-modal" id="searchModal" hidden>
+    <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search documentation">
+      <div class="search-input-wrap"><span class="lens">⌕</span><input id="searchInput" type="search" placeholder="Search guides, modules, settings…" autocomplete="off" /><kbd>esc</kbd></div>
+      <div class="search-results" id="searchResults"></div>
+      <div class="search-hint"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>enter</kbd> open</span></div>
+    </div>
+  </div>
+  <script src="assets/docs.js"></script>
+</body>
+</html>

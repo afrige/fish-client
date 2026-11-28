@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fish Boost | Fish Client Docs</title>
+  <meta name="description" content="Fish Boost performance dashboard: live FPS stats, presets, safe recommendations, and mod detection." />
+  <link rel="icon" href="assets/fish-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/docs.css" />
+</head>
+<body data-page="fish-boost">
+  <div class="progress" id="progress"></div>
+
+  <header class="topbar">
+    <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <a class="brand" href="index.html">
+      <img src="assets/fish-icon.png" alt="" />
+      <span>Fish Client</span><em>docs</em>
+    </a>
+    <span class="version-chip">v2.0.0</span>
+    <button class="search-trigger" id="searchTrigger"><span>Search docs…</span><kbd>/</kbd></button>
+    <nav class="top-links">
+      <a href="../index.html">Website</a>
+      <a href="../../build/libs/fish-client-2.0.0.jar">Download</a>
+    </nav>
+  </header>
+
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+  <aside class="sidebar" id="sidebar">
+    <div class="side-group">
+      <p class="side-label">Getting started</p>
+      <a href="index.html" data-nav="index">Overview</a>
+      <a href="installation.html" data-nav="installation">Installation</a>
+      <a href="clickgui.html" data-nav="clickgui">Using the ClickGUI</a>
+    </div>
+    <div class="side-group">
+      <p class="side-label">Features</p>
+      <a href="modules.html" data-nav="modules">Modules</a>
+      <a href="hud-editor.html" data-nav="hud-editor">HUD editor</a>
+      <a href="fish-boost.html" data-nav="fish-boost">Fish Boost</a>
+      <a href="discord-rpc.html" data-nav="discord-rpc">Discord RPC</a>
+    </div>
+    <div class="side-group">
+      <p class="side-label">Advanced</p>
+      <a href="configuration.html" data-nav="configuration">Configuration</a>
+      <a href="build-from-source.html" data-nav="build-from-source">Build from source</a>
+    </div>
+    <div class="side-group">
+      <p class="side-label">Reference</p>
+      <a href="changelog.html" data-nav="changelog">Changelog</a>
+      <a href="faq.html" data-nav="faq">FAQ</a>
+    </div>
+    <div class="side-foot">
+      <strong>Fish Client 2.0.0</strong>
+      Built for Minecraft Java 1.21.11 with Fabric. Visual and informational only.
+    </div>
+  </aside>
+
+  <div class="page">
+    <div class="content-grid">
+      <main class="article" id="article">
+        <div class="breadcrumb"><a href="index.html">Docs</a><span>/</span><span>Fish Boost</span></div>
+        <h1>Fish Boost</h1>
+        <p class="lead">Fish Boost is a performance dashboard built into the client. It measures your game, suggests changes with reasons, and lets you undo preset changes.</p>
+        <p>Open it from <strong>ClickGUI → Fish Boost</strong>.</p>
+
+        <div class="callout info">
+          <div class="callout-icon">ℹ</div>
+          <div><div class="callout-title">No guaranteed FPS numbers</div><p>Results depend on your hardware, world, and other mods. Fish Boost changes real vanilla video options only — it never edits JVM arguments or third-party mod files.</p></div>
+        </div>
+
+        <h2 id="dashboard">Dashboard</h2>
+        <p>The dashboard shows live measurements, including:</p>
+        <ul>
+          <li>Current FPS, a 5-second average, and a 1% low once 100 frames have been recorded.</li>
+          <li>Frame time, plus FPS history and frame-time graphs.</li>
+          <li>Memory used, allocated, maximum, and available.</li>
+          <li>Process CPU load, where the JVM reports it.</li>
+          <li>GPU renderer, vendor, and backend information.</li>
+          <li>The current preset or action so you can see what is applied.</li>
+        </ul>
+
+        <h2 id="presets">Presets</h2>
+        <p>Four presets adjust vanilla video settings:</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Preset</th><th>Intent</th></tr></thead>
+            <tbody>
+              <tr><td>Quality</td><td>Prioritize visual detail.</td></tr>
+              <tr><td>Balanced</td><td>Middle ground between looks and speed.</td></tr>
+              <tr><td>Performance</td><td>Prioritize stable frame rate.</td></tr>
+              <tr><td>Max FPS</td><td>Aggressive vanilla settings for the highest frame rate.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Hover over a preset to see exactly which video settings it would change. After applying one, click <strong>Undo</strong> to restore the previous values.</p>
+
+        <h2 id="optimize-my-game">Optimize My Game</h2>
+        <p>This tool analyzes measured FPS, memory, and your current settings. It lists each recommendation together with the reason for it. <strong>Nothing is changed until you click Apply safe changes.</strong></p>
+        <ul>
+          <li>Recommendations are based on live measurements, not a generic checklist.</li>
+          <li>Memory advice is shown as a suggestion for your launcher; Fish Boost does not edit JVM arguments.</li>
+          <li>Safe changes touch vanilla options only and remain undoable.</li>
+        </ul>
+
+        <h2 id="mod-detection">Mod detection</h2>
+        <p>Fish Boost detects common optimization mods and avoids duplicating what they already do:</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Detected mods</th></tr></thead>
+            <tbody><tr><td>Sodium · Lithium · FerriteCore · ImmediatelyFast · EntityCulling · ModernFix · Iris</td></tr></tbody>
+          </table>
+        </div>
+
+        <h2 id="storage">Settings and history</h2>
+        <p>Fish Boost preferences and undo history are stored in <code>.minecraft/config/fishclient/performance.json</code>. See <a href="configuration.html">Configuration</a> for details about autosave and backups.</p>
+
+        <nav class="pager" aria-label="Page navigation">
+          <a class="pager-link prev" href="hud-editor.html"><small>Previous</small><strong>HUD editor</strong></a>
+          <a class="pager-link next" href="discord-rpc.html"><small>Next</small><strong>Discord RPC</strong></a>
+        </nav>
+      </main>
+
+      <aside class="toc"><p class="toc-title">On this page</p><nav id="tocNav"></nav></aside>
+    </div>
+    <footer class="site-footer"><span>Fish Client 2.0.0 · Swim faster. Play better.</span><span><a href="../index.html">Back to website</a></span></footer>
+  </div>
+
+  <div class="search-modal" id="searchModal" hidden>
+    <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search documentation">
+      <div class="search-input-wrap"><span class="lens">⌕</span><input id="searchInput" type="search" placeholder="Search guides, modules, settings…" autocomplete="off" /><kbd>esc</kbd></div>
+      <div class="search-results" id="searchResults"></div>
+      <div class="search-hint"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>enter</kbd> open</span></div>
+    </div>
+  </div>
+  <script src="assets/docs.js"></script>
+</body>
+</html>

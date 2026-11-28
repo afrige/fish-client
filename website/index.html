@@ -1,0 +1,114 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fish Client 2.0.0</title>
+  <meta name="description" content="Fish Client 2.0.0 - premium Fabric client for Minecraft 1.21.11." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg">
+    <div class="orb orb-a"></div><div class="orb orb-b"></div><div class="orb orb-c"></div>
+    <div class="grid"></div>
+  </div>
+  <nav class="nav">
+    <div class="brand"><img src="../src/main/resources/assets/fishclient/icon.png" alt="Fish Client" class="brand-icon"><span>Fish Client</span><small>2.0.0</small></div>
+    <div class="nav-links">
+      <a href="docs/index.html">Docs</a><a href="#features">Features</a><a href="#cosmetics">Cosmetics</a><a href="#download">Download</a><a href="#changelog">Changelog</a>
+    </div>
+  </nav>
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="pill">Fabric 1.21.11 • Java 21 • Real features only</div>
+        <h1>SWIM FASTER.<br><span>PLAY BETTER.</span></h1>
+        <p>Fish Client 2.0.0 is a polished, non-vanilla Minecraft client with a premium custom UI, 3D cosmetics, emote wheel, Fish Boost, HUD editor, and automatic Discord RPC.</p>
+        <div class="actions">
+          <a class="btn primary" href="#download">Download Fish Client</a>
+          <a class="btn ghost" href="docs/index.html">Read the docs</a>
+          <a class="btn ghost" href="#features">Explore Features</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><strong>2.0.0</strong><span>Release</span></div>
+          <div class="stat"><strong>1.21.11</strong><span>Minecraft</span></div>
+          <div class="stat"><strong>Fabric</strong><span>Mod Loader</span></div>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="glass preview">
+          <div class="preview-top"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="preview-title">Fish Client ClickGUI</span></div>
+          <div class="preview-body">
+            <aside class="preview-side">
+              <div class="side-item active">Render</div><div class="side-item">Combat</div><div class="side-item">Movement</div><div class="side-item">Player</div><div class="side-item">World</div><div class="side-item">HUD</div><div class="side-item">Misc</div>
+            </aside>
+            <div class="preview-main">
+              <div class="preview-header"><h3>Render</h3><div class="search">Search modules...</div></div>
+              <div class="module on"><div><b>Cosmetics</b><small>3D hats and crypto pets</small></div><span class="toggle on"></span></div>
+              <div class="module on"><div><b>ESP</b><small>Visual entity highlighting</small></div><span class="toggle on"></span></div>
+              <div class="module"><div><b>Motion Blur</b><small>Experimental visual effect</small></div><span class="toggle"></span></div>
+              <div class="module on"><div><b>Fullbright</b><small>Clear visibility in dark areas</small></div><span class="toggle on"></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <div class="section-head"><div class="pill">What’s inside</div><h2>Built to feel like a real client.</h2><p>No fake module spam. Every feature is meant to work, look clean, and fit the Fish Client style.</p></div>
+      <div class="cards">
+        <article class="card glass"><div class="icon">✦</div><h3>Custom Main Menu</h3><p>Every vanilla title button is restyled with Fish Client visuals while keeping original Minecraft actions.</p></article>
+        <article class="card glass"><div class="icon">◔</div><h3>Revamped ClickGUI</h3><p>A premium, readable interface with clean categories, search, animations, and polished module cards.</p></article>
+        <article class="card glass"><div class="icon">⚡</div><h3>Fish Boost</h3><p>Real performance dashboard with presets, recommendations, measurements, and undo-safe optimization changes.</p></article>
+        <article class="card glass"><div class="icon">💬</div><h3>Discord RPC</h3><p>Automatic Rich Presence using your app ID, with status feedback and graceful behavior when Discord is unavailable.</p></article>
+        <article class="card glass"><div class="icon">☺</div><h3>Emote Wheel</h3><p>Press <kbd>B</kbd> in-game to open a clean radial emote wheel. Client-side, visual, and safe.</p></article>
+        <article class="card glass"><div class="icon">HUD</div><h3>HUD + Profiles</h3><p>Draggable HUD editor, profiles, config persistence, and quality-of-life client features.</p></article>
+      </div>
+    </section>
+
+    <section id="cosmetics" class="section split">
+      <div class="section-head left"><div class="pill">3D Cosmetics</div><h2>Crypto pets and hats, rendered in 3D.</h2><p>Visual-only cosmetics designed for style. No gameplay advantage, no server packet tricks.</p></div>
+      <div class="cosmetic-grid">
+        <div class="glass cosmetic"><h3>Chinese Cone</h3><p>A clean 3D cone hat with accent ring and tip detail.</p></div>
+        <div class="glass cosmetic"><h3>Crown</h3><p>Gold crown with jewel accents and sharp silhouette.</p></div>
+        <div class="glass cosmetic"><h3>Crypto Orb</h3><p>Floating animated orb pet that follows the player.</p></div>
+        <div class="glass cosmetic"><h3>Cube Pet / Ghost</h3><p>Extra 3D pet styles for a premium client vibe.</p></div>
+      </div>
+    </section>
+
+    <section id="download" class="section download">
+      <div class="glass download-card">
+        <div>
+          <div class="pill">Download</div>
+          <h2>Get Fish Client 2.0.0</h2>
+          <p>Drop the JAR into your Fabric mods folder for Minecraft 1.21.11. Requires Fabric Loader and Fabric API.</p>
+          <div class="reqs"><span>MC 1.21.11</span><span>Java 21</span><span>Fabric API</span></div>
+        </div>
+        <div class="download-actions">
+          <a class="btn primary" href="../build/libs/fish-client-2.0.0.jar" download>Download JAR</a>
+          <p class="small">Local build path: <code>build/libs/fish-client-2.0.0.jar</code></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="changelog" class="section">
+      <div class="section-head"><div class="pill">Changelog</div><h2>2.0.0 highlights</h2></div>
+      <div class="glass changelog">
+        <ul>
+          <li>Custom non-vanilla main menu with styled vanilla buttons.</li>
+          <li>Revamped ClickGUI with cleaner premium layout.</li>
+          <li>Automatic Discord RPC with app ID <code>1575962689144881403</code>.</li>
+          <li>Emote wheel on <kbd>B</kbd>.</li>
+          <li>3D cosmetics: hats (Chinese cone, crown, halo, top hat) and pets (crypto orb, cube, ghost).</li>
+          <li>Normal Inter font for Fish Client UI.</li>
+          <li>Fish Boost, HUD editor, profiles, and visual modules preserved/improved.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><span>Fish Client 2.0.0</span><span>Swim Faster. Play Better.</span></footer>
+</body>
+</html>

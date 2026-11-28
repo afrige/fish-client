@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Discord RPC | Fish Client Docs</title>
+  <meta name="description" content="Automatic Discord Rich Presence in Fish Client 2.0.0 with adventure text, image labels, a website button, and live game-state updates." />
+  <link rel="icon" href="assets/fish-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/docs.css" />
+</head>
+<body data-page="discord-rpc">
+  <div class="progress" id="progress"></div>
+
+  <header class="topbar">
+    <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <a class="brand" href="index.html">
+      <img src="assets/fish-icon.png" alt="" />
+      <span>Fish Client</span><em>docs</em>
+    </a>
+    <span class="version-chip">v2.0.0</span>
+    <button class="search-trigger" id="searchTrigger"><span>Search docs…</span><kbd>/</kbd></button>
+    <nav class="top-links">
+      <a href="../index.html">Website</a>
+      <a href="../../build/libs/fish-client-2.0.0.jar">Download</a>
+    </nav>
+  </header>
+
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+  <aside class="sidebar" id="sidebar">
+    <div class="side-group">
+      <p class="side-label">Getting started</p>
+      <a href="index.html" data-nav="index">Overview</a>
+      <a href="installation.html" data-nav="installation">Installation</a>
+      <a href="clickgui.html" data-nav="clickgui">Using the ClickGUI</a>
+    </div>
+    <div class="side-group">
+      <p class="side-label">Features</p>
+      <a href="modules.html" data-nav="modules">Modules</a>
+      <a href="hud-editor.html" data-nav="hud-editor">HUD editor</a>
+      <a href="fish-boost.html" data-nav="fish-boost">Fish Boost</a>
+      <a href="discord-rpc.html" data-nav="discord-rpc">Discord RPC</a>
+    </div>
+    <div class="side-group">
+      <p class="side-label">Advanced</p>
+      <a href="configuration.html" data-nav="configuration">Configuration</a>
+      <a href="build-from-source.html" data-nav="build-from-source">Build from source</a>
+    </div>
+    <div class="side-group">
+      <p class="side-label">Reference</p>
+      <a href="changelog.html" data-nav="changelog">Changelog</a>
+      <a href="faq.html" data-nav="faq">FAQ</a>
+    </div>
+    <div class="side-foot">
+      <strong>Fish Client 2.0.0</strong>
+      Built for Minecraft Java 1.21.11 with Fabric. Visual and informational only.
+    </div>
+  </aside>
+
+  <div class="page">
+    <div class="content-grid">
+      <main class="article" id="article">
+        <div class="breadcrumb"><a href="index.html">Docs</a><span>/</span><span>Discord RPC</span></div>
+        <h1>Discord RPC</h1>
+        <p class="lead">Fish Client shows an activity card in Discord automatically when the game launches. It uses the adventure presence below as a fallback and switches to live game details while you play.</p>
+
+        <div class="callout info">
+          <div class="callout-icon">ℹ</div>
+          <div><div class="callout-title">On by default, still configurable</div><p>The Discord RPC module starts enabled, so there is nothing to switch on. You can disable it, change the Application ID, or edit the text under <strong>ClickGUI → Misc → Discord RPC</strong>. No private credentials are hardcoded.</p></div>
+        </div>
+
+        <h2 id="presence">Default presence</h2>
+        <p>The activity card uses the same values as the discordpp-style activity block:</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Field</th><th>Value</th></tr></thead>
+            <tbody>
+              <tr><td>Type</td><td>Playing</td></tr>
+              <tr><td>Details</td><td>Exploring the forest</td></tr>
+              <tr><td>State</td><td>On an adventure</td></tr>
+              <tr><td>Large image text</td><td>Enchanted Forest</td></tr>
+              <tr><td>Small image text</td><td>Level 10</td></tr>
+              <tr><td>Button</td><td><strong>Visit website</strong> → <code>https://fish-client-mc.pages.dev</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Large and small image keys are optional; only the hover labels are set by default. Add asset keys in the module settings if your Discord application has uploaded images.</p>
+
+        <h2 id="automatic-updates">Automatic updates</h2>
+        <p>With <strong>Auto Update</strong> enabled, Fish Client refreshes the activity from the current game state:</p>
+        <ul>
+          <li><strong>Multiplayer:</strong> Details becomes “Playing Multiplayer” and State becomes “On an adventure • &lt;server&gt;”.</li>
+          <li><strong>Singleplayer:</strong> Details becomes “Playing Singleplayer” and State becomes “On an adventure • Singleplayer”.</li>
+          <li><strong>In a world:</strong> Details becomes “In Game”.</li>
+          <li><strong>Main menu:</strong> falls back to “Exploring the forest” / “On an adventure”.</li>
+        </ul>
+        <p>Turn <strong>Auto Update</strong> off if you want both text lines to stay exactly as configured.</p>
+
+        <h2 id="setup">Setup and overrides</h2>
+        <ol class="steps">
+          <li><b>Nothing to enable</b>Presence starts automatically when the game launches, provided Discord is running.</li>
+          <li><b>Use your own app</b>Optionally create an application in the <a href="https://discord.com/developers/applications" target="_blank" rel="noopener">Discord Developer Portal</a> and paste its ID into <strong>Application ID</strong>.</li>
+          <li><b>Edit the text</b>Change Details, State, image keys, image text, and elapsed time under <strong>ClickGUI → Misc → Discord RPC</strong>.</li>
+          <li><b>Reconnect</b>Restart the game or toggle the module if Discord was not running when the game started.</li>
+        </ol>
+
+        <h2 id="settings">Settings</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Setting</th><th>Default</th><th>Description</th></tr></thead>
+            <tbody>
+              <tr><td>Enabled</td><td>On</td><td>Turns automatic Rich Presence on or off.</td></tr>
+              <tr><td>Auto Update</td><td>On</td><td>Switches text based on the current game state.</td></tr>
+              <tr><td>Application ID</td><td>1575962689144881403</td><td>Discord application ID used for the connection.</td></tr>
+              <tr><td>Details / State</td><td>Exploring the forest / On an adventure</td><td>The two text lines, also used as the main-menu fallback.</td></tr>
+              <tr><td>Image keys and text</td><td>Enchanted Forest / Level 10</td><td>Asset keys are optional; hover labels are set by default.</td></tr>
+              <tr><td>Show Elapsed Time</td><td>On</td><td>Shows a session timer on the activity card.</td></tr>
+              <tr><td>Status</td><td>Connecting…</td><td>Read-only connection state.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="behavior">Behavior when Discord is unavailable</h2>
+        <p>Discord RPC runs on a best-effort background connection. If Discord is not running, or local IPC is unavailable, Fish Client logs a debug message and continues normally. It will not crash or block the game.</p>
+
+        <div class="callout warn">
+          <div class="callout-icon">!</div>
+          <div><div class="callout-title">Privacy</div><p>Rich Presence shares only the status fields you configure. Do not paste tokens or private credentials into any of the text fields — only a public Application ID is needed.</p></div>
+        </div>
+
+        <h2 id="storage">Where settings live</h2>
+        <p>Discord RPC settings are stored in <code>.minecraft/config/fishclient/discord.json</code> when the module is used. See <a href="configuration.html">Configuration</a> for the full file list.</p>
+
+        <nav class="pager" aria-label="Page navigation">
+          <a class="pager-link prev" href="fish-boost.html"><small>Previous</small><strong>Fish Boost</strong></a>
+          <a class="pager-link next" href="configuration.html"><small>Next</small><strong>Configuration</strong></a>
+        </nav>
+      </main>
+
+      <aside class="toc"><p class="toc-title">On this page</p><nav id="tocNav"></nav></aside>
+    </div>
+    <footer class="site-footer"><span>Fish Client 2.0.0 · Swim faster. Play better.</span><span><a href="../index.html">Back to website</a></span></footer>
+  </div>
+
+  <div class="search-modal" id="searchModal" hidden>
+    <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search documentation">
+      <div class="search-input-wrap"><span class="lens">⌕</span><input id="searchInput" type="search" placeholder="Search guides, modules, settings…" autocomplete="off" /><kbd>esc</kbd></div>
+      <div class="search-results" id="searchResults"></div>
+      <div class="search-hint"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>enter</kbd> open</span></div>
+    </div>
+  </div>
+  <script src="assets/docs.js"></script>
+</body>
+</html>

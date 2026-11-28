@@ -1,0 +1,3 @@
+package fish.client.hud.elements;
+import fish.client.hud.HudAnchor;
+public final class EntityLookHud extends TextHud { public EntityLookHud(){ super("Looking At","Entity under crosshair",false,HudAnchor.TOP_CENTER,0,24);} @Override protected String label(){return "Target";} @Override protected String value(){ return mc.crosshairPickEntity!=null?mc.crosshairPickEntity.getName().getString():"None"; } }

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Overview | Fish Client Docs</title>
+  <meta name="description" content="Documentation for Fish Client 2.0.0, a Fabric client mod for Minecraft Java Edition 1.21.11." />
+  <link rel="icon" href="assets/fish-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/docs.css" />
+</head>
+<body data-page="index">
+  <div class="progress" id="progress"></div>
+
+  <header class="topbar">
+    <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <a class="brand" href="index.html">
+      <img src="assets/fish-icon.png" alt="" />
+      <span>Fish Client</span><em>docs</em>
+    </a>
+    <span class="version-chip">v2.0.0</span>
+    <button class="search-trigger" id="searchTrigger"><span>Search docs…</span><kbd>/</kbd></button>
+    <nav class="top-links">
+      <a href="../index.html">Website</a>
+      <a href="../../build/libs/fish-client-2.0.0.jar">Download</a>
+    </nav>
+  </header>
+
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+  <aside class="sidebar" id="sidebar">
+    <div class="side-group">
+      <p class="side-label">Getting started</p>
+      <a href="index.html" data-nav="index">Overview</a>
+      <a href="installation.html" data-nav="installation">Installation</a>
+      <a href="clickgui.html" data-nav="clickgui">Using the ClickGUI</a>
+    </div>
+    <div class="side-group">
+      <p class="side-label">Features</p>
+      <a href="modules.html" data-nav="modules">Modules</a>
+      <a href="hud-editor.html" data-nav="hud-editor">HUD editor</a>
+      <a href="fish-boost.html" data-nav="fish-boost">Fish Boost</a>
+      <a href="discord-rpc.html" data-nav="discord-rpc">Discord RPC</a>
+    </div>
+    <div class="side-group">
+      <p class="side-label">Advanced</p>
+      <a href="configuration.html" data-nav="configuration">Configuration</a>
+      <a href="build-from-source.html" data-nav="build-from-source">Build from source</a>
+    </div>
+    <div class="side-group">
+      <p class="side-label">Reference</p>
+      <a href="changelog.html" data-nav="changelog">Changelog</a>
+      <a href="faq.html" data-nav="faq">FAQ</a>
+    </div>
+    <div class="side-foot">
+      <strong>Fish Client 2.0.0</strong>
+      Built for Minecraft Java 1.21.11 with Fabric. Visual and informational only.
+    </div>
+  </aside>
+
+  <div class="page">
+    <div class="content-grid">
+      <main class="article" id="article">
+        <div class="breadcrumb"><a href="index.html">Docs</a><span>/</span><span>Overview</span></div>
+        <h1>Fish Client documentation</h1>
+        <p class="lead">Everything you need to install, configure, and get the most out of Fish Client 2.0.0 — a polished Fabric client mod for Minecraft Java Edition 1.21.11.</p>
+
+        <div class="callout info">
+          <div class="callout-icon">ℹ</div>
+          <div>
+            <div class="callout-title">Visual and informational only</div>
+            <p>Fish Client has no automated combat, packet manipulation, anti-cheat bypasses, or movement exploits. Check a server's rules before using visual modules such as ESP or Hitboxes.</p>
+          </div>
+        </div>
+
+        <h2 id="quick-facts">Quick facts</h2>
+        <div class="table-wrap">
+          <table>
+            <tbody>
+              <tr><th>Release</th><td><strong>2.0.0</strong></td></tr>
+              <tr><th>Minecraft</th><td>Java Edition 1.21.11</td></tr>
+              <tr><th>Mod loader</th><td>Fabric Loader 0.20.1 or newer</td></tr>
+              <tr><th>Fabric API</th><td>0.141.6+1.21.11 or newer</td></tr>
+              <tr><th>Java runtime</th><td>21 or newer</td></tr>
+              <tr><th>License</th><td>MIT</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="start-here">Start here</h2>
+        <p>Pick the guide that matches what you want to do:</p>
+        <div class="card-grid">
+          <a class="doc-card" href="installation.html"><span class="arrow">→</span><strong>Install Fish Client</strong><small>Set up Fabric Loader, Fabric API, and the JAR in four steps.</small></a>
+          <a class="doc-card" href="clickgui.html"><span class="arrow">→</span><strong>Open the ClickGUI</strong><small>Learn the default key, module cards, settings, and keybinds.</small></a>
+          <a class="doc-card" href="modules.html"><span class="arrow">→</span><strong>Browse modules</strong><small>See every category, from Render and HUD to Performance.</small></a>
+          <a class="doc-card" href="fish-boost.html"><span class="arrow">→</span><strong>Boost performance</strong><small>Read live stats, try presets, and apply safe recommendations.</small></a>
+        </div>
+
+        <h2 id="what-is-included">What is included</h2>
+        <ul>
+          <li>A dark ocean-themed ClickGUI with categories, search, and expandable module settings.</li>
+          <li>A full HUD editor with drag, snap, resize, styling, and saved layouts.</li>
+          <li>Fish Boost: a performance dashboard with presets, analysis, and undo-safe changes.</li>
+          <li>Visual and informational modules for combat awareness, movement, render, world, and more.</li>
+          <li>Automatic Discord Rich Presence with adventure text, image labels, a website button, and live game-state updates.</li>
+          <li>Automatic config persistence with profiles, exports, backups, and corrupt-file recovery.</li>
+        </ul>
+
+        <h2 id="what-is-new">What is new in 2.0.0</h2>
+        <ul>
+          <li>Version and branding updated for Minecraft Fabric 1.21.11.</li>
+          <li>Discord Rich Presence module that connects automatically, with configurable images, details, state, and elapsed time.</li>
+          <li>Fish Boost dashboard shows the current preset and action while preserving undo.</li>
+          <li>Config writes now create <code>.bak</code> backups before atomic writes and recover from corrupt files.</li>
+          <li>Updated title, loading, and ClickGUI branding with the 2.0.0 identity.</li>
+          <li>Added a changelog, build instructions, and a V1 feature audit.</li>
+        </ul>
+        <p>See the full <a href="changelog.html">changelog</a> for details.</p>
+
+        <div class="callout tip">
+          <div class="callout-icon">✓</div>
+          <div>
+            <div class="callout-title">Shortcuts worth knowing</div>
+            <p>Press <kbd>/</kbd> anywhere in these docs to search, <kbd>Right Shift</kbd> in game to open the ClickGUI, and <kbd>C</kbd> to use Zoom while held.</p>
+          </div>
+        </div>
+
+        <nav class="pager" aria-label="Page navigation">
+          <span></span>
+          <a class="pager-link next" href="installation.html"><small>Next</small><strong>Installation</strong></a>
+        </nav>
+      </main>
+
+      <aside class="toc"><p class="toc-title">On this page</p><nav id="tocNav"></nav></aside>
+    </div>
+    <footer class="site-footer"><span>Fish Client 2.0.0 · Swim faster. Play better.</span><span><a href="../index.html">Back to website</a></span></footer>
+  </div>
+
+  <div class="search-modal" id="searchModal" hidden>
+    <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search documentation">
+      <div class="search-input-wrap"><span class="lens">⌕</span><input id="searchInput" type="search" placeholder="Search guides, modules, settings…" autocomplete="off" /><kbd>esc</kbd></div>
+      <div class="search-results" id="searchResults"></div>
+      <div class="search-hint"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>enter</kbd> open</span></div>
+    </div>
+  </div>
+  <script src="assets/docs.js"></script>
+</body>
+</html>

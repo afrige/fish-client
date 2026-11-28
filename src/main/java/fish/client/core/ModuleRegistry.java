@@ -1,0 +1,190 @@
+package fish.client.core;
+
+import fish.client.modules.misc.*;
+import fish.client.modules.performance.FishBoostModule;
+import fish.client.modules.cosmetic.CosmeticsModule;
+import fish.client.hud.elements.*;
+import fish.client.modules.combat.*;
+import fish.client.modules.movement.*;
+import fish.client.modules.world.*;
+import fish.client.modules.performance.BackgroundFpsLimit;
+import fish.client.modules.player.*;
+import fish.client.modules.render.*;
+
+final class ModuleRegistry {
+	private ModuleRegistry() {}
+
+	static void registerAll(ModuleManager m) {
+		m.register(new ThemeModule());
+		m.register(new NotificationsModule());
+		m.register(new DiscordRpcModule());
+		m.register(new FishBoostModule());
+		m.register(new CosmeticsModule());
+
+		// Combat
+		m.register(new CustomCrosshair());
+		m.register(new TargetHighlight());
+		m.register(new AttackRange());
+		m.register(new EntityDistance());
+		m.register(new TargetInfo());
+		m.register(new HitColor());
+		m.register(new ComboCounter());
+		m.register(new HitSound());
+
+		// Movement
+		m.register(new ToggleSprint());
+		m.register(new ToggleSneak());
+		m.register(new MovementInfo());
+		m.register(new AutoJump());
+		m.register(new SafeWalk());
+		m.register(new AutoForward());
+
+		// Player
+		m.register(new Zoom());
+		m.register(new NoHurtCam());
+		m.register(new AutoRespawn());
+		m.register(new AutoTool());
+		m.register(new AutoWalk());
+		m.register(new AntiAfk());
+		m.register(new AutoEat());
+		m.register(new AutoDismount());
+		m.register(new FastPlace());
+		m.register(new AutoSwing());
+		m.register(new AutoSneakEdge());
+
+		// Render
+		m.register(new MotionBlur());
+		m.register(new CustomFov());
+		m.register(new Fullbright());
+		 m.register(new BrightnessBoost());
+		m.register(new Hitboxes());
+		m.register(new Esp());
+		m.register(new Nametags());
+		m.register(new BlockOutlines());
+		m.register(new Trajectory());
+		m.register(new ParticleControls());
+		m.register(new NoHurtBob());
+		m.register(new NoDarkness());
+		m.register(new ShowOwnName());
+		m.register(new NoWeather());
+		m.register(new NoFog());
+		m.register(new NoPumpkinOverlay());
+		m.register(new NoFireOverlay());
+		m.register(new NoPortalOverlay());
+		m.register(new NoBossBar());
+		m.register(new NoScoreboard());
+		m.register(new NoVignette());
+		m.register(new ZoomCinematic());
+
+		// World
+		m.register(new WeatherVisibility());
+		m.register(new CloudVisibility());
+		m.register(new TimeChanger());
+		m.register(new TimeLockSunrise());
+		m.register(new TimeLockSunset());
+		m.register(new AutoReconnect());
+		m.register(new NoBackground());
+
+		// Misc
+		m.register(new AutoGG());
+		m.register(new ChatTimestamps());
+		m.register(new ChatCopy());
+		m.register(new CopyCoords());
+		m.register(new CoordsCopyChat());
+		m.register(new CoordsHudToggle());
+		m.register(new LowFire());
+		m.register(new PingSound());
+		m.register(new LowHealthWarn());
+		m.register(new AutoScreenshot());
+		m.register(new DeathCoords());
+		m.register(new MemoryCleaner());
+		m.register(new ToggleAllHud());
+		m.register(new PackReload());
+		m.register(new WindowTitle());
+		m.register(new ClearChat());
+		m.register(new ChatClearOnJoin());
+		m.register(new AutoMessage());
+		m.register(new AutoQuit());
+		m.register(new Panic());
+		 m.register(new AutoCommand());
+		 m.register(new CopyFps());
+		 m.register(new CopySeed());
+
+		// Performance
+		m.register(new BackgroundFpsLimit());
+
+		// HUD
+		m.register(new WatermarkHud());
+		m.register(new FpsHud());
+		m.register(new FpsTextHud());
+		m.register(new FrameTimeHud());
+		m.register(new UptimeHud());
+		m.register(new CpuHud());
+		m.register(new GcHud());
+		m.register(new JavaVersionHud());
+		m.register(new OsHud());
+		m.register(new MemoryPercentHud());
+		 m.register(new TickHud());
+		 m.register(new PacketsHud());
+		m.register(new FpsMaxHud());
+		m.register(new SimpleHuds.Ping());
+		m.register(new SimpleHuds.Memory());
+		m.register(new JavaMemoryHud());
+		m.register(new SimpleHuds.Coordinates());
+		m.register(new ChunkCoordsHud());
+		m.register(new NetherCoordsHud());
+		m.register(new SimpleHuds.Direction());
+		m.register(new FacingHud());
+		m.register(new RotationHud());
+		m.register(new YawHud());
+		m.register(new PitchHud());
+		m.register(new SimpleHuds.Biome());
+		m.register(new BiomeIdHud());
+		m.register(new DimensionHud());
+		m.register(new LightLevelHud());
+		m.register(new SimpleHuds.Clock());
+		m.register(new RealTimeHud());
+		m.register(new BiomeTimeHud());
+		m.register(new DayCounterHud());
+		m.register(new SessionTimeHud());
+		
+		m.register(new ServerIpHud());
+		m.register(new PlayerCountHud());
+		m.register(new EntityCountHud());
+		m.register(new SimpleHuds.Cps());
+		m.register(new CpsLeftHud());
+		m.register(new CpsRightHud());
+		m.register(new ComboHud());
+		m.register(new ReachHud());
+		m.register(new PlayerInfoHud());
+		m.register(new ServerInfoHud());
+		m.register(new PotionHud());
+		m.register(new SpeedHud());
+		m.register(new HealthHud());
+		m.register(new HungerHud());
+		m.register(new SaturationHud());
+		m.register(new ArmorPointsHud());
+		m.register(new XpHud());
+		m.register(new HeldItemHud());
+		m.register(new OffhandHud());
+		m.register(new InventorySlotsHud());
+		m.register(new DurabilityHudSimple());
+		m.register(new ArmorHud());
+		m.register(new DurabilityHud());
+		m.register(new StatusEffectsHud());
+		m.register(new TargetHud());
+		 m.register(new TargetHud2());
+		m.register(new ArrayListHud());
+		m.register(new KeystrokesHud());
+		m.register(new SpotifyHud());
+		m.register(new WindowFocusHud());
+		m.register(new GuiScaleHud());
+		m.register(new ParticleCountHud());
+		m.register(new RenderDistanceHud());
+		m.register(new EntityLookHud());
+		m.register(new CompassHud());
+		m.register(new WorldSeedHud());
+		m.register(new SlimeChunkHud());
+	}
+}
+

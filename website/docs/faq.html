@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FAQ | Fish Client Docs</title>
+  <meta name="description" content="Frequently asked questions about Fish Client 2.0.0 safety, compatibility, settings, and troubleshooting." />
+  <link rel="icon" href="assets/fish-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/docs.css" />
+</head>
+<body data-page="faq">
+  <div class="progress" id="progress"></div>
+
+  <header class="topbar">
+    <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <a class="brand" href="index.html">
+      <img src="assets/fish-icon.png" alt="" />
+      <span>Fish Client</span><em>docs</em>
+    </a>
+    <span class="version-chip">v2.0.0</span>
+    <button class="search-trigger" id="searchTrigger"><span>Search docs…</span><kbd>/</kbd></button>
+    <nav class="top-links">
+      <a href="../index.html">Website</a>
+      <a href="../../build/libs/fish-client-2.0.0.jar">Download</a>
+    </nav>
+  </header>
+
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+  <aside class="sidebar" id="sidebar">
+    <div class="side-group">
+      <p class="side-label">Getting started</p>
+      <a href="index.html" data-nav="index">Overview</a>
+      <a href="installation.html" data-nav="installation">Installation</a>
+      <a href="clickgui.html" data-nav="clickgui">Using the ClickGUI</a>
+    </div>
+    <div class="side-group">
+      <p class="side-label">Features</p>
+      <a href="modules.html" data-nav="modules">Modules</a>
+      <a href="hud-editor.html" data-nav="hud-editor">HUD editor</a>
+      <a href="fish-boost.html" data-nav="fish-boost">Fish Boost</a>
+      <a href="discord-rpc.html" data-nav="discord-rpc">Discord RPC</a>
+    </div>
+    <div class="side-group">
+      <p class="side-label">Advanced</p>
+      <a href="configuration.html" data-nav="configuration">Configuration</a>
+      <a href="build-from-source.html" data-nav="build-from-source">Build from source</a>
+    </div>
+    <div class="side-group">
+      <p class="side-label">Reference</p>
+      <a href="changelog.html" data-nav="changelog">Changelog</a>
+      <a href="faq.html" data-nav="faq">FAQ</a>
+    </div>
+    <div class="side-foot">
+      <strong>Fish Client 2.0.0</strong>
+      Built for Minecraft Java 1.21.11 with Fabric. Visual and informational only.
+    </div>
+  </aside>
+
+  <div class="page">
+    <div class="content-grid">
+      <main class="article" id="article">
+        <div class="breadcrumb"><a href="index.html">Docs</a><span>/</span><span>FAQ</span></div>
+        <h1>Frequently asked questions</h1>
+        <p class="lead">Quick answers about safety, compatibility, configuration, and troubleshooting.</p>
+
+        <div class="faq">
+          <details open>
+            <summary>Is Fish Client safe to use on servers?</summary>
+            <div class="answer"><p>Fish Client is visual and informational only. It has no automated combat, packet manipulation, anti-cheat bypasses, or movement exploits. That said, overlays like ESP and Hitboxes can still be restricted by individual servers — check the rules before using them.</p></div>
+          </details>
+          <details>
+            <summary>Which Minecraft version does 2.0.0 support?</summary>
+            <div class="answer"><p>Minecraft Java Edition 1.21.11 with Fabric Loader 0.20.1 or newer and Fabric API 0.141.6+1.21.11 or newer. Java 21 or newer is required at runtime.</p></div>
+          </details>
+          <details>
+            <summary>Do I need Fabric API?</summary>
+            <div class="answer"><p>Yes. Install the 1.21.11 build of Fabric API alongside <code>fish-client-2.0.0.jar</code> in <code>.minecraft/mods/</code>.</p></div>
+          </details>
+          <details>
+            <summary>How do I open the ClickGUI?</summary>
+            <div class="answer"><p>Press <kbd>Right Shift</kbd> in game, or click the <strong>Fish Client</strong> button at the bottom-left of the title screen. The key is rebindable under Controls → Fish Client.</p></div>
+          </details>
+          <details>
+            <summary>Does Fish Boost edit my JVM arguments?</summary>
+            <div class="answer"><p>No. Fish Boost changes vanilla video settings only. Memory advice is shown as a suggestion for your launcher, and no third-party mod files are touched. Presets can be undone.</p></div>
+          </details>
+          <details>
+            <summary>Will Fish Boost guarantee a specific FPS increase?</summary>
+            <div class="answer"><p>No. Results depend on hardware, world complexity, and other mods. Use the live dashboard and the <strong>Optimize My Game</strong> recommendations to judge changes on your own setup.</p></div>
+          </details>
+          <details>
+            <summary>Is Discord Rich Presence required?</summary>
+            <div class="answer"><p>No. Presence is automatic and enabled by default; it shows the adventure text and a “Visit website” button. You can disable it under Misc → Discord RPC, or change the Application ID and text there. If Discord is not running, Fish Client simply continues without presence.</p></div>
+          </details>
+          <details>
+            <summary>Where are my settings stored?</summary>
+            <div class="answer"><p>In <code>.minecraft/config/fishclient/</code>. The folder contains separate JSON files for modules, HUD, keybinds, themes, performance, and Discord RPC, plus <code>profiles/</code> and <code>exports/</code>. See the <a href="configuration.html">configuration guide</a> for the full list.</p></div>
+          </details>
+          <details>
+            <summary>Can I build the mod myself?</summary>
+            <div class="answer"><p>Yes. Gradle needs JDK 25 to run Fabric Loom, while the mod targets Java 21. See <a href="build-from-source.html">Build from source</a> for commands and output paths.</p></div>
+          </details>
+        </div>
+
+        <div class="callout tip">
+          <div class="callout-icon">✓</div>
+          <div><div class="callout-title">Still need help?</div><p>Check the <a href="installation.html#troubleshooting">installation troubleshooting table</a> or read the <a href="index.html">overview</a> for links to every guide.</p></div>
+        </div>
+
+        <nav class="pager" aria-label="Page navigation">
+          <a class="pager-link prev" href="changelog.html"><small>Previous</small><strong>Changelog</strong></a>
+          <span></span>
+        </nav>
+      </main>
+
+      <aside class="toc"><p class="toc-title">On this page</p><nav id="tocNav"></nav></aside>
+    </div>
+    <footer class="site-footer"><span>Fish Client 2.0.0 · Swim faster. Play better.</span><span><a href="../index.html">Back to website</a></span></footer>
+  </div>
+
+  <div class="search-modal" id="searchModal" hidden>
+    <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search documentation">
+      <div class="search-input-wrap"><span class="lens">⌕</span><input id="searchInput" type="search" placeholder="Search guides, modules, settings…" autocomplete="off" /><kbd>esc</kbd></div>
+      <div class="search-results" id="searchResults"></div>
+      <div class="search-hint"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>enter</kbd> open</span></div>
+    </div>
+  </div>
+  <script src="assets/docs.js"></script>
+</body>
+</html>

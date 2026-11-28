@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Changelog | Fish Client Docs</title>
+  <meta name="description" content="Fish Client 2.0.0 release notes and changes." />
+  <link rel="icon" href="assets/fish-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/docs.css" />
+</head>
+<body data-page="changelog">
+  <div class="progress" id="progress"></div>
+
+  <header class="topbar">
+    <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <a class="brand" href="index.html">
+      <img src="assets/fish-icon.png" alt="" />
+      <span>Fish Client</span><em>docs</em>
+    </a>
+    <span class="version-chip">v2.0.0</span>
+    <button class="search-trigger" id="searchTrigger"><span>Search docs…</span><kbd>/</kbd></button>
+    <nav class="top-links">
+      <a href="../index.html">Website</a>
+      <a href="../../build/libs/fish-client-2.0.0.jar">Download</a>
+    </nav>
+  </header>
+
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+  <aside class="sidebar" id="sidebar">
+    <div class="side-group">
+      <p class="side-label">Getting started</p>
+      <a href="index.html" data-nav="index">Overview</a>
+      <a href="installation.html" data-nav="installation">Installation</a>
+      <a href="clickgui.html" data-nav="clickgui">Using the ClickGUI</a>
+    </div>
+    <div class="side-group">
+      <p class="side-label">Features</p>
+      <a href="modules.html" data-nav="modules">Modules</a>
+      <a href="hud-editor.html" data-nav="hud-editor">HUD editor</a>
+      <a href="fish-boost.html" data-nav="fish-boost">Fish Boost</a>
+      <a href="discord-rpc.html" data-nav="discord-rpc">Discord RPC</a>
+    </div>
+    <div class="side-group">
+      <p class="side-label">Advanced</p>
+      <a href="configuration.html" data-nav="configuration">Configuration</a>
+      <a href="build-from-source.html" data-nav="build-from-source">Build from source</a>
+    </div>
+    <div class="side-group">
+      <p class="side-label">Reference</p>
+      <a href="changelog.html" data-nav="changelog">Changelog</a>
+      <a href="faq.html" data-nav="faq">FAQ</a>
+    </div>
+    <div class="side-foot">
+      <strong>Fish Client 2.0.0</strong>
+      Built for Minecraft Java 1.21.11 with Fabric. Visual and informational only.
+    </div>
+  </aside>
+
+  <div class="page">
+    <div class="content-grid">
+      <main class="article" id="article">
+        <div class="breadcrumb"><a href="index.html">Docs</a><span>/</span><span>Changelog</span></div>
+        <h1>Changelog</h1>
+        <p class="lead">Release notes for Fish Client 2.0.0.</p>
+
+        <h2 id="v200">2.0.0</h2>
+        <ul>
+          <li>Bumped mod version and branding to Fish Client 2.0.0 for Minecraft Fabric 1.21.11.</li>
+          <li>Audited the V1 codebase and preserved the existing module, config, and HUD architecture.</li>
+          <li>Added an automatic Discord Rich Presence module (enabled by default) with configurable Application ID, images, details, state, elapsed time, a Visit website button, and safe background IPC handling.</li>
+          <li>Improved the Fish Boost dashboard with current preset and action visibility, while preserving optimization reporting and undo.</li>
+          <li>Hardened config persistence with automatic <code>.bak</code> backups before atomic writes and existing corrupt-file recovery.</li>
+          <li>Updated title and loading screen branding to Fish Client 2.0.0.</li>
+          <li>Improved ClickGUI branding and footer while retaining the existing module, settings, keybind, HUD, and profile systems.</li>
+          <li>Added documentation: V1 feature audit, changelog, and build instructions.</li>
+        </ul>
+
+        <h2 id="notes">Notes</h2>
+        <div class="callout info">
+          <div class="callout-icon">ℹ</div>
+          <div>
+            <div class="callout-title">Behavior reminders</div>
+            <p>Discord RPC is automatic and enabled by default, but still best-effort; if Discord or local IPC is unavailable, the game continues normally. Fish Boost changes real vanilla options only and never modifies JVM arguments or third-party mod files.</p>
+          </div>
+        </div>
+
+        <h2 id="documentation">Documentation added in this release</h2>
+        <div class="card-grid">
+          <a class="doc-card" href="installation.html"><span class="arrow">→</span><strong>Installation guide</strong><small>Requirements and setup steps.</small></a>
+          <a class="doc-card" href="build-from-source.html"><span class="arrow">→</span><strong>Build instructions</strong><small>Gradle, JDK 25, and output paths.</small></a>
+          <a class="doc-card" href="configuration.html"><span class="arrow">→</span><strong>Configuration reference</strong><small>Every config file explained.</small></a>
+          <a class="doc-card" href="faq.html"><span class="arrow">→</span><strong>FAQ</strong><small>Common questions and answers.</small></a>
+        </div>
+
+        <nav class="pager" aria-label="Page navigation">
+          <a class="pager-link prev" href="build-from-source.html"><small>Previous</small><strong>Build from source</strong></a>
+          <a class="pager-link next" href="faq.html"><small>Next</small><strong>FAQ</strong></a>
+        </nav>
+      </main>
+
+      <aside class="toc"><p class="toc-title">On this page</p><nav id="tocNav"></nav></aside>
+    </div>
+    <footer class="site-footer"><span>Fish Client 2.0.0 · Swim faster. Play better.</span><span><a href="../index.html">Back to website</a></span></footer>
+  </div>
+
+  <div class="search-modal" id="searchModal" hidden>
+    <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search documentation">
+      <div class="search-input-wrap"><span class="lens">⌕</span><input id="searchInput" type="search" placeholder="Search guides, modules, settings…" autocomplete="off" /><kbd>esc</kbd></div>
+      <div class="search-results" id="searchResults"></div>
+      <div class="search-hint"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>enter</kbd> open</span></div>
+    </div>
+  </div>
+  <script src="assets/docs.js"></script>
+</body>
+</html>

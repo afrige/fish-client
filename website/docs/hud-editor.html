@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HUD editor | Fish Client Docs</title>
+  <meta name="description" content="Move, resize, hide, and style Fish Client HUD elements with the built-in HUD editor." />
+  <link rel="icon" href="assets/fish-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/docs.css" />
+</head>
+<body data-page="hud-editor">
+  <div class="progress" id="progress"></div>
+
+  <header class="topbar">
+    <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <a class="brand" href="index.html">
+      <img src="assets/fish-icon.png" alt="" />
+      <span>Fish Client</span><em>docs</em>
+    </a>
+    <span class="version-chip">v2.0.0</span>
+    <button class="search-trigger" id="searchTrigger"><span>Search docs…</span><kbd>/</kbd></button>
+    <nav class="top-links">
+      <a href="../index.html">Website</a>
+      <a href="../../build/libs/fish-client-2.0.0.jar">Download</a>
+    </nav>
+  </header>
+
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+  <aside class="sidebar" id="sidebar">
+    <div class="side-group">
+      <p class="side-label">Getting started</p>
+      <a href="index.html" data-nav="index">Overview</a>
+      <a href="installation.html" data-nav="installation">Installation</a>
+      <a href="clickgui.html" data-nav="clickgui">Using the ClickGUI</a>
+    </div>
+    <div class="side-group">
+      <p class="side-label">Features</p>
+      <a href="modules.html" data-nav="modules">Modules</a>
+      <a href="hud-editor.html" data-nav="hud-editor">HUD editor</a>
+      <a href="fish-boost.html" data-nav="fish-boost">Fish Boost</a>
+      <a href="discord-rpc.html" data-nav="discord-rpc">Discord RPC</a>
+    </div>
+    <div class="side-group">
+      <p class="side-label">Advanced</p>
+      <a href="configuration.html" data-nav="configuration">Configuration</a>
+      <a href="build-from-source.html" data-nav="build-from-source">Build from source</a>
+    </div>
+    <div class="side-group">
+      <p class="side-label">Reference</p>
+      <a href="changelog.html" data-nav="changelog">Changelog</a>
+      <a href="faq.html" data-nav="faq">FAQ</a>
+    </div>
+    <div class="side-foot">
+      <strong>Fish Client 2.0.0</strong>
+      Built for Minecraft Java 1.21.11 with Fabric. Visual and informational only.
+    </div>
+  </aside>
+
+  <div class="page">
+    <div class="content-grid">
+      <main class="article" id="article">
+        <div class="breadcrumb"><a href="index.html">Docs</a><span>/</span><span>HUD editor</span></div>
+        <h1>HUD editor</h1>
+        <p class="lead">Arrange the information you want on screen. The HUD editor supports dragging, snapping, resizing, hiding, and per-element styling.</p>
+
+        <h2 id="opening-the-editor">Opening the editor</h2>
+        <p>Press <kbd>Right Shift</kbd> to open the ClickGUI, then click <strong>Edit HUD</strong> in the footer. All current HUD elements become editable immediately.</p>
+
+        <h2 id="controls">Controls</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Action</th><th>How</th></tr></thead>
+            <tbody>
+              <tr><td>Move an element</td><td>Drag it. Elements snap to screen edges and center lines.</td></tr>
+              <tr><td>Resize an element</td><td>Scroll over it.</td></tr>
+              <tr><td>Hide an element</td><td>Right-click it. Use the <strong>Elements</strong> list to show it again.</td></tr>
+              <tr><td>Reset selected element</td><td>Press <kbd>R</kbd>.</td></tr>
+              <tr><td>Reset every element</td><td>Click <strong>Reset</strong> in the editor.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout tip">
+          <div class="callout-icon">✓</div>
+          <div><div class="callout-title">Save a layout</div><p>Once your HUD looks right, open <strong>ClickGUI → Profiles</strong> and save a profile. Layouts are stored in <code>config/fishclient/profiles/</code>.</p></div>
+        </div>
+
+        <h2 id="styling">Styling elements</h2>
+        <p>Each HUD element has its own settings in the ClickGUI <strong>HUD</strong> category. Common options include:</p>
+        <ul>
+          <li><strong>Color</strong> — text color, with theme-aware presets.</li>
+          <li><strong>Background</strong> — show or hide a panel behind the text.</li>
+          <li><strong>Opacity</strong> — transparency of the element and its background.</li>
+          <li><strong>Shadow</strong> — drop shadow for readability on bright terrain.</li>
+          <li><strong>Scale</strong> — text size multiplier.</li>
+        </ul>
+
+        <h2 id="default-layout">Default layout</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Screen area</th><th>Elements</th></tr></thead>
+            <tbody>
+              <tr><td>Top-left</td><td>Watermark/logo, FPS, Ping</td></tr>
+              <tr><td>Top-right</td><td>Coordinates, Direction</td></tr>
+              <tr><td>Bottom-left</td><td>Active Modules</td></tr>
+              <tr><td>Bottom-right</td><td>Keystrokes, CPS, Armor</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Available elements: Watermark, FPS, Ping, Memory, Coordinates, Direction, Biome, Clock, Speed, Active Modules, Keystrokes, CPS, Armor, Durability, Status Effects, and Target HUD.</p>
+
+        <h2 id="storage">Where layouts are stored</h2>
+        <p>HUD positions and styles live in <code>.minecraft/config/fishclient/hud.json</code>. Fish Client saves automatically and creates a <code>.bak</code> backup before writing. See <a href="configuration.html">Configuration</a> for the full file list.</p>
+
+        <nav class="pager" aria-label="Page navigation">
+          <a class="pager-link prev" href="modules.html"><small>Previous</small><strong>Modules</strong></a>
+          <a class="pager-link next" href="fish-boost.html"><small>Next</small><strong>Fish Boost</strong></a>
+        </nav>
+      </main>
+
+      <aside class="toc"><p class="toc-title">On this page</p><nav id="tocNav"></nav></aside>
+    </div>
+    <footer class="site-footer"><span>Fish Client 2.0.0 · Swim faster. Play better.</span><span><a href="../index.html">Back to website</a></span></footer>
+  </div>
+
+  <div class="search-modal" id="searchModal" hidden>
+    <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search documentation">
+      <div class="search-input-wrap"><span class="lens">⌕</span><input id="searchInput" type="search" placeholder="Search guides, modules, settings…" autocomplete="off" /><kbd>esc</kbd></div>
+      <div class="search-results" id="searchResults"></div>
+      <div class="search-hint"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>enter</kbd> open</span></div>
+    </div>
+  </div>
+  <script src="assets/docs.js"></script>
+</body>
+</html>

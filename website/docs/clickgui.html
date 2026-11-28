@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Using the ClickGUI | Fish Client Docs</title>
+  <meta name="description" content="Open the Fish Client ClickGUI, toggle modules, change settings, bind keys, and use search." />
+  <link rel="icon" href="assets/fish-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/docs.css" />
+</head>
+<body data-page="clickgui">
+  <div class="progress" id="progress"></div>
+
+  <header class="topbar">
+    <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <a class="brand" href="index.html">
+      <img src="assets/fish-icon.png" alt="" />
+      <span>Fish Client</span><em>docs</em>
+    </a>
+    <span class="version-chip">v2.0.0</span>
+    <button class="search-trigger" id="searchTrigger"><span>Search docs…</span><kbd>/</kbd></button>
+    <nav class="top-links">
+      <a href="../index.html">Website</a>
+      <a href="../../build/libs/fish-client-2.0.0.jar">Download</a>
+    </nav>
+  </header>
+
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+  <aside class="sidebar" id="sidebar">
+    <div class="side-group">
+      <p class="side-label">Getting started</p>
+      <a href="index.html" data-nav="index">Overview</a>
+      <a href="installation.html" data-nav="installation">Installation</a>
+      <a href="clickgui.html" data-nav="clickgui">Using the ClickGUI</a>
+    </div>
+    <div class="side-group">
+      <p class="side-label">Features</p>
+      <a href="modules.html" data-nav="modules">Modules</a>
+      <a href="hud-editor.html" data-nav="hud-editor">HUD editor</a>
+      <a href="fish-boost.html" data-nav="fish-boost">Fish Boost</a>
+      <a href="discord-rpc.html" data-nav="discord-rpc">Discord RPC</a>
+    </div>
+    <div class="side-group">
+      <p class="side-label">Advanced</p>
+      <a href="configuration.html" data-nav="configuration">Configuration</a>
+      <a href="build-from-source.html" data-nav="build-from-source">Build from source</a>
+    </div>
+    <div class="side-group">
+      <p class="side-label">Reference</p>
+      <a href="changelog.html" data-nav="changelog">Changelog</a>
+      <a href="faq.html" data-nav="faq">FAQ</a>
+    </div>
+    <div class="side-foot">
+      <strong>Fish Client 2.0.0</strong>
+      Built for Minecraft Java 1.21.11 with Fabric. Visual and informational only.
+    </div>
+  </aside>
+
+  <div class="page">
+    <div class="content-grid">
+      <main class="article" id="article">
+        <div class="breadcrumb"><a href="index.html">Docs</a><span>/</span><span>Using the ClickGUI</span></div>
+        <h1>Using the ClickGUI</h1>
+        <p class="lead">The ClickGUI is the main control panel. It contains every module, its settings, the HUD editor, Fish Boost, and profile management.</p>
+
+        <h2 id="opening">Opening and closing</h2>
+        <ul>
+          <li>Press <kbd>Right Shift</kbd> in game. This is the default key and can be rebound.</li>
+          <li>On the title screen, click the <strong>Fish Client</strong> button at the bottom-left.</li>
+          <li>Press <kbd>Right Shift</kbd> again, or <kbd>Esc</kbd>, to close it.</li>
+        </ul>
+        <div class="callout tip">
+          <div class="callout-icon">✓</div>
+          <div><div class="callout-title">Rebind the menu</div><p>Go to Minecraft <strong>Controls → Fish Client</strong> and change the ClickGUI binding if <kbd>Right Shift</kbd> conflicts with another mod.</p></div>
+        </div>
+
+        <h2 id="layout">Layout</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Area</th><th>What it does</th></tr></thead>
+            <tbody>
+              <tr><td>Sidebar</td><td>Category list: Combat, Movement, Render, Player, World, Misc, Performance, and HUD.</td></tr>
+              <tr><td>Search field</td><td>Filters modules by name as you type.</td></tr>
+              <tr><td>Module cards</td><td>Left-click toggles. Right-click, or click the arrow, expands settings.</td></tr>
+              <tr><td>Footer</td><td>Buttons for <strong>Edit HUD</strong>, <strong>Fish Boost</strong>, and <strong>Profiles</strong>.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="controls">Everyday controls</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Action</th><th>How</th></tr></thead>
+            <tbody>
+              <tr><td>Open or close ClickGUI</td><td><kbd>Right Shift</kbd>, or the title screen Fish Client button</td></tr>
+              <tr><td>Toggle a module</td><td>Left-click the module card or its switch</td></tr>
+              <tr><td>Open module settings</td><td>Right-click the card, or click its arrow</td></tr>
+              <tr><td>Search modules</td><td>Type in the search field at the top</td></tr>
+              <tr><td>Reset one setting</td><td>Click the ↺ icon next to it</td></tr>
+              <tr><td>Edit the HUD</td><td>ClickGUI → <strong>Edit HUD</strong></td></tr>
+              <tr><td>Open Fish Boost</td><td>ClickGUI → <strong>Fish Boost</strong></td></tr>
+              <tr><td>Profiles, import/export, reset</td><td>ClickGUI → <strong>Profiles</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="keybinds-and-search">Keybinds and search</h2>
+        <p>To bind a module to a key, expand it, select <strong>Keybind</strong>, then press the key you want. Press <kbd>Esc</kbd> while the keybind field is active to clear it. Bindings are saved to <code>keybinds.json</code>.</p>
+        <p>The search field filters the current module list. It is useful for finding a specific setting without scrolling through a category — for example, type <code>fov</code> to find Custom FOV, or <code>coord</code> to find the Coordinates HUD element.</p>
+        <div class="callout info">
+          <div class="callout-icon">ℹ</div>
+          <div><div class="callout-title">Settings save automatically</div><p>Changes are written roughly every 5 seconds, when a menu closes, and when the game exits. You do not need to press a save button.</p></div>
+        </div>
+
+        <h2 id="next-steps">Next steps</h2>
+        <div class="card-grid">
+          <a class="doc-card" href="modules.html"><span class="arrow">→</span><strong>Explore modules</strong><small>See what each category contains.</small></a>
+          <a class="doc-card" href="hud-editor.html"><span class="arrow">→</span><strong>Edit the HUD</strong><small>Move, resize, and style on-screen elements.</small></a>
+        </div>
+
+        <nav class="pager" aria-label="Page navigation">
+          <a class="pager-link prev" href="installation.html"><small>Previous</small><strong>Installation</strong></a>
+          <a class="pager-link next" href="modules.html"><small>Next</small><strong>Modules</strong></a>
+        </nav>
+      </main>
+
+      <aside class="toc"><p class="toc-title">On this page</p><nav id="tocNav"></nav></aside>
+    </div>
+    <footer class="site-footer"><span>Fish Client 2.0.0 · Swim faster. Play better.</span><span><a href="../index.html">Back to website</a></span></footer>
+  </div>
+
+  <div class="search-modal" id="searchModal" hidden>
+    <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search documentation">
+      <div class="search-input-wrap"><span class="lens">⌕</span><input id="searchInput" type="search" placeholder="Search guides, modules, settings…" autocomplete="off" /><kbd>esc</kbd></div>
+      <div class="search-results" id="searchResults"></div>
+      <div class="search-hint"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>enter</kbd> open</span></div>
+    </div>
+  </div>
+  <script src="assets/docs.js"></script>
+</body>
+</html>

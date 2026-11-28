@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modules | Fish Client Docs</title>
+  <meta name="description" content="All Fish Client 2.0.0 module categories: Combat, Movement, Render, Player, World, Misc, Performance, and HUD." />
+  <link rel="icon" href="assets/fish-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/docs.css" />
+</head>
+<body data-page="modules">
+  <div class="progress" id="progress"></div>
+
+  <header class="topbar">
+    <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <a class="brand" href="index.html">
+      <img src="assets/fish-icon.png" alt="" />
+      <span>Fish Client</span><em>docs</em>
+    </a>
+    <span class="version-chip">v2.0.0</span>
+    <button class="search-trigger" id="searchTrigger"><span>Search docs…</span><kbd>/</kbd></button>
+    <nav class="top-links">
+      <a href="../index.html">Website</a>
+      <a href="../../build/libs/fish-client-2.0.0.jar">Download</a>
+    </nav>
+  </header>
+
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+  <aside class="sidebar" id="sidebar">
+    <div class="side-group">
+      <p class="side-label">Getting started</p>
+      <a href="index.html" data-nav="index">Overview</a>
+      <a href="installation.html" data-nav="installation">Installation</a>
+      <a href="clickgui.html" data-nav="clickgui">Using the ClickGUI</a>
+    </div>
+    <div class="side-group">
+      <p class="side-label">Features</p>
+      <a href="modules.html" data-nav="modules">Modules</a>
+      <a href="hud-editor.html" data-nav="hud-editor">HUD editor</a>
+      <a href="fish-boost.html" data-nav="fish-boost">Fish Boost</a>
+      <a href="discord-rpc.html" data-nav="discord-rpc">Discord RPC</a>
+    </div>
+    <div class="side-group">
+      <p class="side-label">Advanced</p>
+      <a href="configuration.html" data-nav="configuration">Configuration</a>
+      <a href="build-from-source.html" data-nav="build-from-source">Build from source</a>
+    </div>
+    <div class="side-group">
+      <p class="side-label">Reference</p>
+      <a href="changelog.html" data-nav="changelog">Changelog</a>
+      <a href="faq.html" data-nav="faq">FAQ</a>
+    </div>
+    <div class="side-foot">
+      <strong>Fish Client 2.0.0</strong>
+      Built for Minecraft Java 1.21.11 with Fabric. Visual and informational only.
+    </div>
+  </aside>
+
+  <div class="page">
+    <div class="content-grid">
+      <main class="article" id="article">
+        <div class="breadcrumb"><a href="index.html">Docs</a><span>/</span><span>Modules</span></div>
+        <h1>Modules</h1>
+        <p class="lead">Fish Client groups its features into eight categories. Open the ClickGUI with <kbd>Right Shift</kbd> to toggle them, expand their settings, or assign keybinds.</p>
+
+        <div class="callout warn">
+          <div class="callout-icon">!</div>
+          <div><div class="callout-title">Use visual modules responsibly</div><p>Modules are visual or informational. There is no automated combat, packet manipulation, anti-cheat bypass, or movement exploit. Always check a server's rules before enabling ESP, Hitboxes, or similar overlays.</p></div>
+        </div>
+
+        <h2 id="combat">Combat</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Module</th><th>Purpose</th></tr></thead>
+            <tbody>
+              <tr><td>Custom Crosshair</td><td>Style, color, size, gap, thickness, outline, cooldown bar, and target highlighting.</td></tr>
+              <tr><td>Target Highlight</td><td>Visual emphasis on the entity you are looking at.</td></tr>
+              <tr><td>Attack Range</td><td>Informational reach overlay.</td></tr>
+              <tr><td>Entity Distance</td><td>Shows distance to nearby entities.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="movement">Movement</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Module</th><th>Purpose</th></tr></thead>
+            <tbody>
+              <tr><td>Toggle Sprint</td><td>Keep sprinting without holding the key.</td></tr>
+              <tr><td>Toggle Sneak</td><td>Keep sneaking without holding the key.</td></tr>
+              <tr><td>Movement Info</td><td>Displays speed and movement state.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="render">Render</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Module</th><th>Purpose</th></tr></thead>
+            <tbody>
+              <tr><td>Custom FOV</td><td>Set a custom field of view.</td></tr>
+              <tr><td>Fullbright</td><td>Brighten dark areas client-side.</td></tr>
+              <tr><td>Hitboxes</td><td>Draw entity hitboxes, eye line, and look line.</td></tr>
+              <tr><td>ESP</td><td>Highlight players, mobs, animals, and items with outline or box modes.</td></tr>
+              <tr><td>Nametags</td><td>Decorate or force-show nametags.</td></tr>
+              <tr><td>Block Outlines</td><td>Custom block outline rendering.</td></tr>
+              <tr><td>Projectile Trajectory</td><td>Show a predicted projectile path.</td></tr>
+              <tr><td>Particle Controls</td><td>Filter or adjust particles.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="player">Player</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Module</th><th>Purpose</th></tr></thead>
+            <tbody>
+              <tr><td>Zoom</td><td>Hold <kbd>C</kbd> to zoom in with an adjustable FOV multiplier.</td></tr>
+              <tr><td>No Hurt Cam</td><td>Remove the camera shake when taking damage.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="world">World</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Module</th><th>Purpose</th></tr></thead>
+            <tbody>
+              <tr><td>Hide Weather</td><td>Hide rain and snow client-side.</td></tr>
+              <tr><td>Hide Clouds</td><td>Remove cloud rendering.</td></tr>
+              <tr><td>Time Changer</td><td>Change the client-side visual time. Does not affect the server.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="misc-and-performance">Misc and Performance</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Category</th><th>Modules</th></tr></thead>
+            <tbody>
+              <tr><td>Misc</td><td>Theme, Notifications, Discord RPC</td></tr>
+              <tr><td>Performance</td><td>Fish Boost, Background FPS Limit</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="hud">HUD</h2>
+        <p>These are on-screen elements rather than toggles in the usual sense. Each has position, scale, color, background, opacity, and shadow settings.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Available elements</th></tr></thead>
+            <tbody>
+              <tr><td>Watermark · FPS · Ping · Memory · Coordinates · Direction · Biome · Clock · Speed · Active Modules · Keystrokes · CPS · Armor · Durability · Status Effects · Target HUD</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Open the <a href="hud-editor.html">HUD editor</a> to move and resize them.</p>
+
+        <h2 id="useful-combinations">Useful combinations</h2>
+        <ul>
+          <li><strong>Navigation:</strong> Coordinates + Direction + FPS + Ping.</li>
+          <li><strong>Low-light worlds:</strong> Fullbright + Custom FOV + Zoom.</li>
+          <li><strong>Performance tuning:</strong> Fish Boost dashboard + Memory + FPS graph.</li>
+          <li><strong>Clean recording:</strong> Hide Weather + Hide Clouds + Notifications off.</li>
+        </ul>
+
+        <nav class="pager" aria-label="Page navigation">
+          <a class="pager-link prev" href="clickgui.html"><small>Previous</small><strong>Using the ClickGUI</strong></a>
+          <a class="pager-link next" href="hud-editor.html"><small>Next</small><strong>HUD editor</strong></a>
+        </nav>
+      </main>
+
+      <aside class="toc"><p class="toc-title">On this page</p><nav id="tocNav"></nav></aside>
+    </div>
+    <footer class="site-footer"><span>Fish Client 2.0.0 · Swim faster. Play better.</span><span><a href="../index.html">Back to website</a></span></footer>
+  </div>
+
+  <div class="search-modal" id="searchModal" hidden>
+    <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search documentation">
+      <div class="search-input-wrap"><span class="lens">⌕</span><input id="searchInput" type="search" placeholder="Search guides, modules, settings…" autocomplete="off" /><kbd>esc</kbd></div>
+      <div class="search-results" id="searchResults"></div>
+      <div class="search-hint"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>enter</kbd> open</span></div>
+    </div>
+  </div>
+  <script src="assets/docs.js"></script>
+</body>
+</html>

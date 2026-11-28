@@ -1,0 +1,6 @@
+package fish.client.modules.player;
+import fish.client.core.Category; import fish.client.core.Module; import fish.client.event.Events; import net.minecraft.world.item.ItemStack;
+public final class AutoTool extends Module {
+	public AutoTool(){super("Auto Tool","Switches to best tool when mining",Category.PLAYER); listen(Events.Tick.class,e->tick());}
+	private void tick(){ if(mc.player==null || mc.level==null || !mc.options.keyAttack.isDown() || mc.hitResult==null) return; if(mc.hitResult.getType()!=net.minecraft.world.phys.HitResult.Type.BLOCK) return; var bh = (net.minecraft.world.phys.BlockHitResult) mc.hitResult; var pos = bh.getBlockPos(); var state = mc.level.getBlockState(pos); if(state.isAir()) return; int best=-1; float bestSpeed=1f; for(int i=0;i<9;i++){ ItemStack s=mc.player.getInventory().getItem(i); float sp=s.getDestroySpeed(state); if(sp>bestSpeed){bestSpeed=sp; best=i;} } if(best!=-1 && best!=mc.player.getInventory().getSelectedSlot()) mc.player.getInventory().setSelectedSlot(best); }
+}
